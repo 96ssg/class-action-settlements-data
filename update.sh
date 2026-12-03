@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 curl -fsS https://claimday.96ssg.com/data/open-settlements.csv -o open-settlements.csv.new
-[ "$(head -1 open-settlements.csv.new)" = "name,category,payout,proof_required,claim_deadline,official_claim_site,claimday_page" ] || { rm -f open-settlements.csv.new; exit 1; }
+[ "$(head -1 open-settlements.csv.new | tr -d "\r")" = "name,category,payout,proof_required,claim_deadline,official_claim_site,claimday_page" ] || { rm -f open-settlements.csv.new; exit 1; }
 mv open-settlements.csv.new open-settlements.csv
 git diff --quiet -- open-settlements.csv && exit 0
 git add open-settlements.csv
